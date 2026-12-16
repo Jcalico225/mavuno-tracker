@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mavuno Tracker | Farm Produce Record Sheet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Mavuno Tracker</h1>
+    <p>Record everything your farm harvested, in one place.</p>
+  </header>
+
+  <main>
+    <form id="harvestForm" action="save.php" method="post" novalidate>
+
+      <fieldset>
+        <legend>Harvest details</legend>
+
+        <div class="field">
+          <label for="farmer_name">Farmer name</label>
+          <input type="text" id="farmer_name" name="farmer_name"
+                 maxlength="100" required>
+          <span class="error" id="farmer_name_error"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number (optional)</label>
+          <input type="tel" id="phone" name="phone" maxlength="10"
+                 placeholder="07XXXXXXXX">
+          <span class="error" id="phone_error"></span>
+        </div>
+
+        <div class="field">
+          <label for="plot_name">Plot name</label>
+          <input type="text" id="plot_name" name="plot_name"
+                 maxlength="50" required>
+          <span class="error" id="plot_name_error"></span>
+        </div>
+
+        <div class="field">
+          <label for="harvest_date">Harvest date</label>
+          <input type="date" id="harvest_date" name="harvest_date" required>
+          <span class="error" id="harvest_date_error"></span>
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="4"
+                    maxlength="500"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Produce harvested</legend>
+
+        <div id="itemsContainer">
+          <div class="item">
+            <h3>Item 1</h3>
+
+            <div class="field">
+              <label for="type_0">Produce</label>
+              <select id="type_0" name="items[0][produce_type]" required>
+                <option value="" disabled selected>Choose produce</option>
+                <option>Maize</option>
+                <option>Beans</option>
+                <option>Tomatoes</option>
+                <option>Potatoes</option>
+                <option>Milk</option>
+                <option>Eggs</option>
+                <option>Kales</option>
+                <option>Cabbages</option>
+                <option>Other</option>
+              </select>
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="qty_0">Quantity</label>
+              <input type="number" id="qty_0" name="items[0][quantity]"
+                     min="0.01" step="0.01" required>
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="unit_0">Unit</label>
+              <select id="unit_0" name="items[0][unit]" required>
+                <option value="" disabled selected>Choose unit</option>
+                <option value="bags">Bags (90 kg)</option>
+                <option value="crates">Crates</option>
+                <option value="trays">Trays</option>
+                <option value="litres">Litres</option>
+                <option value="kg">Kilograms</option>
+              </select>
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="price_0">Price per unit (KES)</label>
+              <input type="number" id="price_0"
+                     name="items[0][price_per_unit]"
+                     min="0" step="0.01" required>
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="grade_0">Quality grade</label>
+              <select id="grade_0" name="items[0][quality_grade]" required>
+                <option value="" disabled selected>Choose grade</option>
+                <option value="A">Grade A</option>
+                <option value="B">Grade B</option>
+                <option value="C">Grade C</option>
+              </select>
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label>
+                <input type="checkbox" id="organic_0"
+                       name="items[0][is_organic]" value="1">
+                Grown organically
+              </label>
+            </div>
+
+            <p>Line total: <output class="line-total">KES 0.00</output></p>
+          </div>
+        </div>
+
+        <button type="button" id="addItem">+ Add another produce item</button>
+
+        <p class="grand-total">
+          Estimated total value: <strong id="grandTotal">KES 0.00</strong>
+        </p>
+      </fieldset>
+
+      <button type="submit">Save harvest record</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mavuno Tracker</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
